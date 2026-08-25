@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="description"
+        content="CampusCash helps students track their income and expenses."
+    >
+
+    <title>CampusCash | Student Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="app-header">
+        <a href="#" class="brand">
+            <span class="brand-icon">₵</span>
+            <span>CampusCash</span>
+        </a>
+
+        <p>Student Expense Tracker</p>
+    </header>
+
+    <main class="dashboard">
+        <section class="welcome-section">
+            <div>
+                <p class="eyebrow">YOUR MONEY OVERVIEW</p>
+                <h1>Manage your money with confidence.</h1>
+                <p>Record your income and expenses while keeping track of every cedi.</p>
+            </div>
+
+            <div class="balance-card">
+                <p>Available balance</p>
+                <h2 id="balance">GH₵0.00</h2>
+            </div>
+        </section>
+
+        <section class="summary-grid" aria-label="Financial summary">
+            <article class="summary-card income-card">
+                <div class="summary-icon">↗</div>
+                <div>
+                    <p>Total income</p>
+                    <h3 id="total-income">GH₵0.00</h3>
+                </div>
+            </article>
+
+            <article class="summary-card expense-card">
+                <div class="summary-icon">↘</div>
+                <div>
+                    <p>Total expenses</p>
+                    <h3 id="total-expenses">GH₵0.00</h3>
+                </div>
+            </article>
+
+            <article class="summary-card transaction-card">
+                <div class="summary-icon">#</div>
+                <div>
+                    <p>Transactions</p>
+                    <h3 id="transaction-count">0</h3>
+                </div>
+            </article>
+        </section>
+
+        <section class="content-grid">
+            <article class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">NEW ENTRY</p>
+                        <h2>Add a transaction</h2>
+                    </div>
+                </div>
+
+                <form id="transaction-form">
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <input
+                            type="text"
+                            id="description"
+                            placeholder="Example: Lunch"
+                            maxlength="60"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="amount">Amount (GH₵)</label>
+                            <input
+                                type="number"
+                                id="amount"
+                                placeholder="0.00"
+                                min="0.01"
+                                step="0.01"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="type">Transaction type</label>
+                            <select id="type" required>
+                                <option value="expense">Expense</option>
+                                <option value="income">Income</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" required>
+                                <option value="">Select a category</option>
+                                <option value="Food">Food</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Airtime and Data">Airtime and Data</option>
+                                <option value="School">School</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Allowance">Allowance</option>
+                                <option value="Salary">Salary</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="primary-button">
+                        Add transaction
+                    </button>
+
+                    <p id="form-message" class="form-message" aria-live="polite"></p>
+                </form>
+            </article>
+
+            <article class="panel chart-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">SPENDING</p>
+                        <h2>Expenses by category</h2>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas
+                        id="expense-chart"
+                        aria-label="Chart showing expenses by category"
+                    ></canvas>
+
+                    <p id="chart-empty-message">
+                        Add an expense to see your spending chart.
+                    </p>
+                </div>
+            </article>
+        </section>
+
+        <section class="panel history-panel">
+            <div class="panel-heading history-heading">
+                <div>
+                    <p class="eyebrow">ACTIVITY</p>
+                    <h2>Transaction history</h2>
+                </div>
+
+                <div class="history-actions">
+                    <label for="filter" class="visually-hidden">
+                        Filter transactions
+                    </label>
+
+                    <select id="filter">
+                        <option value="all">All transactions</option>
+                        <option value="income">Income only</option>
+                        <option value="expense">Expenses only</option>
+                    </select>
+
+                    <button id="clear-all" class="secondary-button" type="button">
+                        Clear all
+                    </button>
+                </div>
+            </div>
+
+            <div id="empty-state" class="empty-state">
+                <div class="empty-icon">₵</div>
+                <h3>No transactions yet</h3>
+                <p>Your income and expenses will appear here.</p>
+            </div>
+
+            <ul id="transaction-list" class="transaction-list"></ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Built by Herman Bannerman-Hesse</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
